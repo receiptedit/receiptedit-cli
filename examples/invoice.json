@@ -1,0 +1,23 @@
+{
+  "document_type": "invoice",
+  "number": "INV-1001",
+  "date": "2026-12-24",
+  "due_date": "2027-01-23",
+  "currency": "USD",
+  "seller": {
+    "name": "Northwind Studio",
+    "address": "12 Market Street\nPortland, OR 97205",
+    "email": "billing@northwind.example"
+  },
+  "buyer": {
+    "name": "Contoso Ltd",
+    "address": "400 Lake Avenue\nSeattle, WA 98109"
+  },
+  "items": [
+    { "description": "Website design", "quantity": 1, "unit_price": 1200 },
+    { "description": "Hosting (12 months)", "quantity": 12, "unit_price": 15 }
+  ],
+  "tax_rate": 8.25,
+  "tax_label": "Sales tax",
+  "notes": "Thank you for your business."
+}

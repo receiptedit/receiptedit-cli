@@ -1,0 +1,7 @@
+/dist/
+/receiptedit
+/receiptedit.exe
+*.test
+*.out
+*.pdf
+*.png

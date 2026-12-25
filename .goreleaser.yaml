@@ -1,0 +1,72 @@
+# GoReleaser config for the ReceiptEdit CLI.
+# Local dry run: goreleaser release --snapshot --clean
+# Real release: push a v* tag; .github/workflows/release.yml runs GoReleaser.
+version: 2
+
+project_name: receiptedit
+
+before:
+  hooks:
+    - go mod tidy
+    - go test ./...
+
+builds:
+  - id: receiptedit
+    main: ./cmd/receiptedit
+    binary: receiptedit
+    env:
+      - CGO_ENABLED=0
+    flags:
+      - -trimpath
+    ldflags:
+      - -s -w -X main.version={{ .Version }}
+    goos:
+      - linux
+      - darwin
+      - windows
+    goarch:
+      - amd64
+      - arm64
+    mod_timestamp: "{{ .CommitTimestamp }}"
+
+archives:
+  - id: receiptedit
+    ids:
+      - receiptedit
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    formats:
+      - tar.gz
+    format_overrides:
+      - goos: windows
+        formats:
+          - zip
+    files:
+      - LICENSE
+      - README.md
+      - CHANGELOG.md
+
+checksum:
+  name_template: checksums.txt
+  algorithm: sha256
+
+snapshot:
+  version_template: "{{ incpatch .Version }}-next"
+
+changelog:
+  use: git
+  sort: asc
+  filters:
+    exclude:
+      - "^docs:"
+      - "^test:"
+
+release:
+  github:
+    owner: receiptedit
+    name: receiptedit-cli
+  name_template: "v{{ .Version }}"
+  header: |
+    ReceiptEdit is a free receipt maker and invoice generator. This is its official command line tool.
+    Make receipts in your browser at https://receiptedit.com/receipt-maker
+  footer: |
+    Docs: https://receiptedit.com/developers

@@ -1,0 +1,18 @@
+{
+  "number": "R-1042",
+  "date": "2026-12-24",
+  "time": "09:15",
+  "seller": {
+    "name": "Corner Cafe",
+    "address": "5 Pike Street\nSeattle, WA 98101",
+    "phone": "(206) 555-0142"
+  },
+  "items": [
+    { "description": "Latte", "quantity": 2, "unit_price": 4.5 },
+    { "description": "Blueberry muffin", "quantity": 1, "unit_price": 3.25 }
+  ],
+  "tax_rate": 10.55,
+  "tip": 2,
+  "payment_method": "Card",
+  "notes": "Thank you for visiting!"
+}
